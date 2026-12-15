@@ -10,6 +10,8 @@ description: 把 PDF / 审计报告 / 年报季报 / Excel / Word 等各类格�
 目标是《报表-模板.xlsx》一类带**科目编码**的授信报表模板；
 交付物 = 每套报表一份填好的 xlsx + 一份写明存疑映射的说明 md。
 
+> **开工前先读 [references/准备工作清单.md](references/准备工作清单.md)**：逐项核对"源财报（合并+母公司）、空白模板、示范样例、依赖、利润分配 6 参数、EPS 股数口径"是否备齐。备不齐就直接动手，会卡在倒轧/勾稽/重算上返工。
+
 ## 0. 第一步（强制）：检测 / 安装 / 执行 anydoc
 
 > **本流程以 anydoc 为前置**：先检测本地是否已有 anydoc skill（来源 https://github.com/firecrawl/anydoc ），**没有则自动安装，然后自动执行**，把源文档转成 Markdown 文本底稿，供后续取数与复核。
@@ -107,6 +109,7 @@ python "$S/recalc_verify.py" --data mapped.json --config sets.json --dir out/
 1. 填好的 xlsx：`公司名_报表日+口径财务报表_按模板填写.xlsx`（每套一份）。
 2. 说明 md（`按模板填写说明与存疑映射.md`）：填写方式、列口径、勾稽结果、**存疑映射清单**。
 3. 存疑清单每条要写清：科目 → 源表对应行 → 处理方式 → 依据/风险。常见项见 `references/勾稽清单与口径规则.md`。
+4. 若交付对象是银行**自动识别/上传系统**，按 [references/识别系统单页PDF.md](references/识别系统单页PDF.md) 另生成一份"识别友好"单页 PDF（单值列、去补充/平衡行、空值写 0.00、分节行灰底、同名分节去重、字体子集嵌入）；识别 PDF 只服务上传识别，源 xlsx 仍是数据底稿，二者都要保留并核对。
 
 ## 7. 实战踩坑清单（都踩过）
 
@@ -128,3 +131,12 @@ python "$S/recalc_verify.py" --data mapped.json --config sets.json --dir out/
 - [ ] `recalc_verify.py` 全绿（0 DIFF / 0 MISSING；SKIP 项已逐条确认）
 - [ ] 利润分配 4 行的倒轧值有交叉验证（如与利润分配预案比对）
 - [ ] 存疑映射清单已写入说明 md，并口头汇报给用户
+
+## 9. 配套资源
+
+- [references/准备工作清单.md](references/准备工作清单.md)：开工前输入/依赖/参数核对清单（源财报、模板、样例、利润分配参数、EPS 股数口径）
+- [references/勾稽清单与口径规则.md](references/勾稽清单与口径规则.md)：55 项勾稽表、期间口径矩阵、利润分配倒轧、存疑映射、模板识别规则
+- [references/识别系统单页PDF.md](references/识别系统单页PDF.md)：银行自动识别系统的"识别友好"单页 PDF 版式与生成要点
+- [references/example_config.json](references/example_config.json)：`fill_hx_template.py` 的 config 结构样例
+- [references/default_checks.json](references/default_checks.json)：`recalc_verify.py` 默认 55 项检查表
+- `scripts/`：`bootstrap_anydoc.py`（anydoc 前置）、`dump_template.py`、`hx_template.py`、`fill_hx_template.py`、`recalc_verify.py`

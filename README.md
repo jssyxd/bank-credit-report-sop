@@ -36,7 +36,7 @@
 
 - `credit-report-update`：本仓库主流程 Skill
 - `credit-report-audit`：独立审计 Skill
-- `hx-financial-statements`：hx 版本财务报表转换与勾稽 Skill
+- `hx-financial-statements`：hx 版本财务报表转换与勾稽 Skill（含开工前准备清单、55 项勾稽表、识别系统单页 PDF 版式）
 - `convert-documents-to-markdown` + `anydoc`：各类文档(Word/Excel/PPT/PDF)转 Markdown
 - `extract-financial-statements`：PDF 三表提取与恒等式校验
 - `build-financial-summary-xlsx`：合并/本部财务简表生成
