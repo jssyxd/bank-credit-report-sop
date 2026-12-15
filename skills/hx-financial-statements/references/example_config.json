@@ -1,0 +1,28 @@
+{
+ "company": "某某股份有限公司",
+ "sets": {
+  "2025年报_合并": {
+   "out": "某某_2025年12月31日合并财务报表_按模板填写.xlsx",
+   "scope": "合并",
+   "period_type": "年报",
+   "end_date": "2025年12月31日",
+   "cf_title": "合   并   现    金    流    量    表",
+   "profit_dist": {
+    "cur":   {"opening": 1663834991.61, "surplus": 1036669.93, "closing": 2246061472.38},
+    "prior": {"opening": 1172423847.60, "surplus": 0.0, "closing": 1663834991.61}}
+  },
+  "2026半年报_本部": {
+   "out": "某某_2026年6月30日母公司财务报表_按模板填写.xlsx",
+   "scope": "单体",
+   "period_type": "半年报",
+   "end_date": "2026年6月30日",
+   "cf_title": "母 公 司 现 金 流 量 表",
+   "profit_dist": {
+    "cur":   {"opening": 2587513159.04, "surplus": 0.0, "closing": 3087201593.75},
+    "prior": {"opening": 1858357234.76, "surplus": 0.0, "closing": 2548377006.58}},
+   "extra_checks": [
+    {"name": "IS 营业总成本 D12=分项和", "sheet": "利润表", "cell": "D12",
+     "sum_cells": ["D13","D14","D15","D16","D17","D18","D19","D20","D21","D22","D23","D24","D25","D28"]}]
+  }
+ }
+}
