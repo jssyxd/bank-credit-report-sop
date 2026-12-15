@@ -30,6 +30,8 @@ python "$S/bootstrap_anydoc.py" --convert "源文件.pdf" -o "_work/_md/源文�
 
 ## 1. 摸清 hx 模板结构（不要凭感觉填格）
 
+> 空白模板底座已随本 skill 入库：`assets/报表-模板.xlsx`（243 个科目编码 + 59 个公式格，0 数值）。本轮若用户未另给模板，直接用 `assets/报表-模板.xlsx`；给的是 `.docx`（如 `财务报表样板.docx`），先确认三表结构与该 xlsx 一致。
+
 ```bash
 python "$S/dump_template.py" 报表-模板.xlsx --codes        # 科目编码 -> 行号 -> 科目名
 python "$S/dump_template.py" 报表-模板.xlsx --out structure.json
@@ -140,3 +142,4 @@ python "$S/recalc_verify.py" --data mapped.json --config sets.json --dir out/
 - [references/example_config.json](references/example_config.json)：`fill_hx_template.py` 的 config 结构样例
 - [references/default_checks.json](references/default_checks.json)：`recalc_verify.py` 默认 55 项检查表
 - `scripts/`：`bootstrap_anydoc.py`（anydoc 前置）、`dump_template.py`、`hx_template.py`、`fill_hx_template.py`、`recalc_verify.py`
+- `assets/`：空白 hx 模板底座 `报表-模板.xlsx`（见 [assets/README.md](assets/README.md)）
