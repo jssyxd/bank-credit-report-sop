@@ -16,11 +16,13 @@
 ├─ skills/
 │  ├─ credit-report-update/    # 授信报告编写/更新总流程 Skill
 │  ├─ credit-report-audit/     # 授信报告独立审计 Skill
-│  └─ hx-financial-statements/ # 各类财报 -> hx 信贷系统报表模板 Skill
+│  ├─ hx-financial-statements/ # 各类财报 -> hx 信贷系统报表模板 Skill
+│  └─ financial-service-plan/  # 金融服务方案 + 综合金融服务方案审议表 Skill
 ├─ dist/
 │  ├─ credit-report-update.skill
 │  ├─ credit-report-audit.skill
-│  └─ hx-financial-statements.skill
+│  ├─ hx-financial-statements.skill
+│  └─ financial-service-plan.skill
 └─ sessions/
    ├─ INDEX.md                 # 会话清单与主题
    └─ raw/*.jsonl              # 本 herdr 窗口的 23 个会话原始记录(已扫描敏感凭证模式)
@@ -30,13 +32,14 @@
 
 ### 1. 安装/启用 Skills
 
-将 `skills/` 下的三个目录复制到你的 agent skills 目录(例如 `~/.omp/agent/skills/`)，或导入 `dist/` 下的 `.skill` 包。
+将 `skills/` 下的目录复制到你的 agent skills 目录(例如 `~/.omp/agent/skills/`)，或导入 `dist/` 下的 `.skill` 包。
 
 必须提前准备或确认安装的 Skills：
 
 - `credit-report-update`：本仓库主流程 Skill
 - `credit-report-audit`：独立审计 Skill
 - `hx-financial-statements`：hx 版本财务报表转换与勾稽 Skill（含开工前准备清单、55 项勾稽表、识别系统单页 PDF 版式）
+- `financial-service-plan`：金融服务方案正文版 + 综合金融服务方案审议表预填 Skill（含体例规范、口径红线、待决策清单与自检脚本）
 - `convert-documents-to-markdown` + `anydoc`：各类文档(Word/Excel/PPT/PDF)转 Markdown
 - `extract-financial-statements`：PDF 三表提取与恒等式校验
 - `build-financial-summary-xlsx`：合并/本部财务简表生成
@@ -63,6 +66,16 @@ python skills/hx-financial-statements/scripts/bootstrap_anydoc.py --help
 - 主流程：`SOP/WORKFLOW_SOP.md`
 - 角色提示词：`SOP/AGENT_PROMPTS.md`
 - 审计标准：`skills/credit-report-audit/SKILL.md` 与 `references/audit_checklist.md`
+
+### 4. 撰写金融服务方案 / 审议表
+
+```bash
+# 1) 按体例起草正文版与审议表版（字段、章节、口径见 skill 的 references）
+# 2) 自检：禁用表述、半角标点、简表变化率复算、同业表留空、口径标注、章节完整性、占位符登记
+python skills/financial-service-plan/scripts/check_plan.py 方案.md --decisions 待决策清单.md
+```
+
+配套交付：正文版 docx/pdf/md、审议表版 docx/pdf/md、待决策清单、审议表字段填写指引。
 
 ## 核心原则
 

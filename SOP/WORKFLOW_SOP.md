@@ -14,6 +14,7 @@
 | 主流程 | `credit-report-update` | 全流程编排、更新映射、质量闸门 |
 | 独立审计 | `credit-report-audit` | 版式审计、内容/数据审计、P0/P1/P2 |
 | 财报转写 | `hx-financial-statements` | 多格式财报转 hx 信贷系统报表模板、重算、勾稽 |
+| 金融服务方案 | `financial-service-plan` | 《金融服务方案》正文版 + 《综合金融服务方案审议表》预填、待决策清单与字段填写指引 |
 | 文档转换 | `convert-documents-to-markdown` + `anydoc` | PDF/Word/Excel/PPT -> Markdown/结构化文本 |
 | 三表提取 | `extract-financial-statements` | 审计报告/财报 PDF 三表提取与连续性校验 |
 | 财务简表 | `build-financial-summary-xlsx` | 近三年一期合并/本部财务数据简表 |
