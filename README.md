@@ -17,12 +17,16 @@
 │  ├─ credit-report-update/    # 授信报告编写/更新总流程 Skill
 │  ├─ credit-report-audit/     # 授信报告独立审计 Skill
 │  ├─ hx-financial-statements/ # 各类财报 -> hx 信贷系统报表模板 Skill
-│  └─ financial-service-plan/  # 金融服务方案 + 综合金融服务方案审议表 Skill
+│  ├─ financial-service-plan/  # 金融服务方案 + 综合金融服务方案审议表 Skill
+│  ├─ working-capital-loan-measurement/ # 表1 借款人营运资金量及新增流贷额度测算 Skill
+│  └─ risk-control-limit-measurement/   # 表2 最高风险控制额度测算 Skill
 ├─ dist/
 │  ├─ credit-report-update.skill
 │  ├─ credit-report-audit.skill
 │  ├─ hx-financial-statements.skill
-│  └─ financial-service-plan.skill
+│  ├─ financial-service-plan.skill
+│  ├─ working-capital-loan-measurement.skill
+│  └─ risk-control-limit-measurement.skill
 └─ sessions/
    ├─ INDEX.md                 # 会话清单与主题
    └─ raw/*.jsonl              # 本 herdr 窗口的 23 个会话原始记录(已扫描敏感凭证模式)
@@ -40,6 +44,8 @@
 - `credit-report-audit`：独立审计 Skill
 - `hx-financial-statements`：hx 版本财务报表转换与勾稽 Skill（含开工前准备清单、55 项勾稽表、识别系统单页 PDF 版式）
 - `financial-service-plan`：金融服务方案正文版 + 综合金融服务方案审议表预填 Skill（含体例规范、口径红线、待决策清单与自检脚本）
+- `working-capital-loan-measurement`：授信报告表1「借款人营运资金量及新增流动资金贷款额度估算」复算与带公式 xlsx 生成 Skill（模板内嵌表抽取、公式链、F17 三口径、敏感性、27 项勾稽）
+- `risk-control-limit-measurement`：授信报告表2「最高风险控制额度测算」复算与带公式 xlsx 生成 Skill（有效净资产 CL、CL×V×S%、评级变动对照、40% 营收上限）
 - `convert-documents-to-markdown` + `anydoc`：各类文档(Word/Excel/PPT/PDF)转 Markdown
 - `extract-financial-statements`：PDF 三表提取与恒等式校验
 - `build-financial-summary-xlsx`：合并/本部财务简表生成
@@ -76,6 +82,27 @@ python skills/financial-service-plan/scripts/check_plan.py 方案.md --decisions
 ```
 
 配套交付：正文版 docx/pdf/md、审议表版 docx/pdf/md、待决策清单、审议表字段填写指引。
+
+### 5. 测算报告末尾两张内嵌表（表1 流动资金 / 表2 最高风险控制额度）
+
+```bash
+# 先抽出模板/上期报告里的内嵌 Excel，逐格核对公式
+python skills/working-capital-loan-measurement/scripts/extract_embedded_tables.py 上期报告.doc --outdir _extract/emb --dump
+
+# 表1：年报 JSON + 最新季报 JSON + 参数
+python skills/working-capital-loan-measurement/scripts/recalc_wc.py \
+  --annual _extract/audit2025_合并.json --latest _extract/report2026Q3_合并.json \
+  --out-dir 12_流动资金测算 --name 移远通信202612 \
+  --growth 0.30 --adj 0.90 --f17-value 107.86
+
+# 表2：最新季报 JSON + 土地使用权 + 评级系数
+python skills/risk-control-limit-measurement/scripts/recalc_risk_limit.py \
+  --latest _extract/report2026Q3_合并.json --annual _extract/audit2025_合并.json \
+  --land 207420542.20 --v 2.5 --s 0.70 --v-alt 2.7 --s-alt 0.90 \
+  --out-dir 13_最高风险控制额度 --name 移远通信202612
+```
+
+两张表均输出带活公式的 xlsx + md 说明 + 勾稽校验；有 Excel 时必须用 COM `CalculateFullRebuild()` 回读校验后交付。
 
 ## 核心原则
 
